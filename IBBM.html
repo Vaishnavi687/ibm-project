@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health & Fitness Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f9f9;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #2c7a7b;
+    }
+    .tracker {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2c7a7b;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #285e61;
+    }
+    .logs {
+      margin-top: 20px;
+    }
+    .log-item {
+      background: #e6fffa;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Health & Fitness Tracker</h1>
+  <div class="tracker">
+    <label>💧 Water Intake (cups):</label>
+    <input type="number" id="water" placeholder="Enter cups of water">
+
+    <label>🏋️ Workout (minutes):</label>
+    <input type="number" id="workout" placeholder="Enter workout minutes">
+
+    <label>😴 Sleep (hours):</label>
+    <input type="number" id="sleep" placeholder="Enter sleep hours">
+
+    <button onclick="saveData()">Save Entry</button>
+
+    <div class="logs" id="logs">
+      <h3>📖 Daily Logs</h3>
+    </div>
+  </div>
+
+  <script>
+    function saveData() {
+      let water = document.getElementById("water").value;
+      let workout = document.getElementById("workout").value;
+      let sleep = document.getElementById("sleep").value;
+
+      if (!water && !workout && !sleep) {
+        alert("Please enter at least one value!");
+        return;
+      }
+
+      let entry = {
+        date: new Date().toLocaleDateString(),
+        water: water || 0,
+        workout: workout || 0,
+        sleep: sleep || 0
+      };
+
+      // Save to local storage
+      let logs = JSON.parse(localStorage.getItem("fitnessLogs")) || [];
+      logs.push(entry);
+      localStorage.setItem("fitnessLogs", JSON.stringify(logs));
+
+      displayLogs();
+      document.getElementById("water").value = "";
+      document.getElementById("workout").value = "";
+      document.getElementById("sleep").value = "";
+    }
+
+    function displayLogs() {
+      let logs = JSON.parse(localStorage.getItem("fitnessLogs")) || [];
+      let logContainer = document.getElementById("logs");
+      logContainer.innerHTML = "<h3>📖 Daily Logs</h3>";
+
+      logs.forEach((log, index) => {
+        logContainer.innerHTML += `
+          <div class="log-item">
+            <strong>${log.date}</strong><br>
+            💧 Water: ${log.water} cups <br>
+            🏋️ Workout: ${log.workout} mins <br>
+            😴 Sleep: ${log.sleep} hrs
+          </div>
+        `;
+      });
+    }
+
+    // Display logs on page load
+    window.onload = displayLogs;
+  </script>
+</body>
+</html>
